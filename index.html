@@ -1,56 +1,163 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A Little World For You ♡</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little World For You ♡</title>
 
-    <style>
-        body {
-            background-color: #e8e5fa;
-            font-family: Georgia, serif;
-            color: #55516f;
-            text-align: center;
-            padding: 60px 20px;
-        }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Quicksand:wght@400;600;700&display=swap');
 
-        .scrapbook {
-            background: #fffdf5;
-            max-width: 500px;
-            margin: auto;
-            padding: 40px 25px;
-            border: 2px dashed #b9b2df;
-            border-radius: 12px;
-            box-shadow: 5px 5px 0 #c7c0e8;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        h1 {
-            color: #8b80bd;
-        }
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #dceafa;
+    background-image: radial-gradient(#b9cce9 1px, transparent 1px);
+    background-size: 22px 22px;
+    font-family: 'Quicksand', sans-serif;
+    color: #55516f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 15px;
+}
 
-        button {
-            background: #c8c1ed;
-            color: #514a76;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 20px;
-            font-size: 16px;
-            cursor: pointer;
-        }
+.scrapbook {
+    background: #fffdf4;
+    max-width: 650px;
+    width: 100%;
+    min-height: 430px;
+    padding: 45px 30px;
+    position: relative;
+    text-align: center;
+    border: 1px solid #e4dcca;
+    box-shadow: 8px 9px 0 #b8c9e5;
+    transform: rotate(-1deg);
+}
 
-        button:hover {
-            background: #b4a9e5;
-        }
-    </style>
+.tape {
+    position: absolute;
+    top: -13px;
+    left: 38%;
+    width: 130px;
+    height: 30px;
+    background: #c9c1ed;
+    opacity: 0.8;
+    transform: rotate(3deg);
+}
+
+.label {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #9890bb;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-family: 'Patrick Hand', cursive;
+    font-size: clamp(34px, 7vw, 52px);
+    color: #8b80bd;
+    margin: 20px 0 8px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #88829e;
+}
+
+.note {
+    background: #e9edff;
+    padding: 18px;
+    max-width: 390px;
+    margin: 30px auto;
+    transform: rotate(1deg);
+    border: 1px dashed #b7b9dc;
+    line-height: 1.7;
+}
+
+.penguin {
+    font-size: 65px;
+    margin: 10px;
+    animation: bob 2s ease-in-out infinite;
+}
+
+@keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+button {
+    background: #c9c1ed;
+    color: #514a76;
+    border: 2px solid #a9a0d5;
+    padding: 13px 30px;
+    border-radius: 8px;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 21px;
+    cursor: pointer;
+    transform: rotate(-2deg);
+    box-shadow: 3px 4px 0 #aaa1d2;
+}
+
+button:hover {
+    transform: rotate(2deg) scale(1.05);
+}
+
+.decoration {
+    position: absolute;
+    font-size: 28px;
+}
+
+.star1 { top: 65px; left: 35px; }
+.star2 { top: 115px; right: 35px; }
+.star3 { bottom: 45px; left: 45px; }
+.star4 { bottom: 70px; right: 40px; }
+
+.footer {
+    margin-top: 35px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #aaa2c5;
+}
+</style>
 </head>
 
 <body>
-    <div class="scrapbook">
-        <h1>Welcome to your little world! ♡</h1>
-        <p>A tiny place on the internet that I made just for you.</p>
-        <button onclick="alert('Surprise! You found me! ♡')">
-            Enter!
-        </button>
+<div class="scrapbook">
+    <div class="tape"></div>
+
+    <span class="decoration star1">✦</span>
+    <span class="decoration star2">♡</span>
+    <span class="decoration star3">✧</span>
+    <span class="decoration star4">✿</span>
+
+    <p class="label">♡ a little gift for you ♡</p>
+
+    <h1>Welcome to my little world!</h1>
+
+    <p class="subtitle">A tiny corner of the internet, made just for you.</p>
+
+    <div class="note">
+        This little website is filled with things I made,
+        memories, and a few surprises.
+        <br>
+        I hope you like it!
     </div>
+
+    <div class="penguin">🐧</div>
+
+    <button onclick="alert('Surprise! You found me! ♡')">
+        Enter! ✧
+    </button>
+
+    <div class="footer">
+        MADE WITH LOVE · SCRAPBOOK NO. 01
+    </div>
+</div>
 </body>
 </html>
