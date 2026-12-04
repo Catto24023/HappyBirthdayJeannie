@@ -1,0 +1,536 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Arcade ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 35px 15px;
+    font-family: 'Quicksand', sans-serif;
+    color: #625c78;
+    background-color: #dceafa;
+    background-image: radial-gradient(#b8cce8 1px, transparent 1px);
+    background-size: 22px 22px;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.paper {
+    position: relative;
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 40px 30px;
+    text-align: center;
+    background: #fffdf7;
+    border: 1px solid #f0e9dd;
+    border-radius: 5px;
+    box-shadow: 5px 7px 0 #c4d3e8, 0 12px 30px #8da5c455;
+}
+
+.tape {
+    position: absolute;
+    top: -13px;
+    left: 42%;
+    width: 100px;
+    height: 28px;
+    background: #c9bce8;
+    transform: rotate(-4deg);
+    opacity: .8;
+}
+
+h1, h2, h3 {
+    font-family: 'Patrick Hand', cursive;
+    font-weight: normal;
+}
+
+h1 {
+    font-size: clamp(2.8rem, 7vw, 4rem);
+    color: #9582c3;
+    margin: 5px;
+}
+
+h2 {
+    color: #9582c3;
+    font-size: 2.2rem;
+}
+
+p { line-height: 1.7; }
+
+.small { color: #9991ae; font-size: .85rem; }
+
+.back {
+    border: none;
+    border-radius: 25px;
+    padding: 12px 23px;
+    background: #b9cce7;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 4px 0 #98b1d2;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 25px;
+}
+
+.back:hover { transform: translateY(-2px); }
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.game-card {
+    padding: 25px 15px;
+    border: 2px dashed #c1b4df;
+    border-radius: 14px;
+    background: #e9e3f7;
+}
+
+.game-card:nth-child(2) {
+    background: #e1effb;
+    border-color: #b3d2e9;
+}
+
+.game-card:nth-child(3) {
+    background: #f9e8ef;
+    border-color: #eac4d4;
+}
+
+.game-card:nth-child(4) {
+    background: #e8f0e5;
+    border-color: #c1d4ba;
+}
+
+.game-icon { font-size: 2.5rem; }
+
+.play {
+    border: none;
+    border-radius: 20px;
+    padding: 10px 20px;
+    background: #9582c3;
+    color: white;
+    font-weight: bold;
+}
+
+.play:hover { background: #806eae; }
+
+.game {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 12px;
+    background: #f4f0fc;
+    border: 2px dashed #c7b9e4;
+}
+
+.game.active { display: block; }
+
+.game-button {
+    border: none;
+    border-radius: 10px;
+    background: #c9bce8;
+    padding: 12px 18px;
+    margin: 5px;
+    color: #51476c;
+    font-weight: bold;
+}
+
+.score {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+#catchArea {
+    position: relative;
+    height: 260px;
+    background: #e4f1fc;
+    border: 2px solid #b8d2e8;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.falling {
+    position: absolute;
+    font-size: 28px;
+    cursor: pointer;
+    user-select: none;
+}
+
+#popTarget {
+    font-size: 2.5rem;
+    border: none;
+    background: transparent;
+    padding: 10px;
+}
+
+#maze {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    max-width: 310px;
+    margin: 15px auto;
+}
+
+.cell {
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    background: #e3dff1;
+    border-radius: 5px;
+    font-size: 1.3rem;
+}
+
+.wall { background: #aaa0c8; }
+.player { background: #d3c5f1; }
+.exit { background: #cde5c9; }
+
+#cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    max-width: 380px;
+    margin: 20px auto;
+}
+
+.memory-card {
+    min-height: 65px;
+    border: 2px dashed #b9a9dc;
+    border-radius: 10px;
+    background: #e9e3f7;
+    font-size: 1.7rem;
+}
+
+@media(max-width: 550px) {
+    .game-grid { grid-template-columns: 1fr; }
+    .paper { padding: 35px 18px; }
+}
+</style>
+</head>
+
+<body>
+<div class="paper">
+    <div class="tape"></div>
+    <h1>Little Arcade 🎮</h1>
+    <p>Welcome to the arcade!! Pick a game and have fun ♡</p>
+    <p class="small">high scores are waiting to be beaten...</p>
+
+    <div class="game-grid" id="gameMenu">
+        <div class="game-card">
+            <div class="game-icon">🐧</div>
+            <h2>Penguin Panic</h2>
+            <p>Dodge snowballs and collect fish!</p>
+            <button class="play" onclick="openGame('penguin')">Play</button>
+        </div>
+
+        <div class="game-card">
+            <div class="game-icon">🌀</div>
+            <h2>Maze Escape</h2>
+            <p>Find your way to the exit.</p>
+            <button class="play" onclick="openGame('maze')">Play</button>
+        </div>
+
+        <div class="game-card">
+            <div class="game-icon">🎯</div>
+            <h2>Pop Frenzy</h2>
+            <p>Pop as many targets as you can!</p>
+            <button class="play" onclick="openGame('pop')">Play</button>
+        </div>
+
+        <div class="game-card">
+            <div class="game-icon">🃏</div>
+            <h2>Memory Match</h2>
+            <p>Find all the matching pairs.</p>
+            <button class="play" onclick="openGame('memory')">Play</button>
+        </div>
+    </div>
+
+    <!-- PENGUIN PANIC -->
+    <div class="game" id="penguin">
+        <h2>🐧 Penguin Panic</h2>
+        <p>Click the fish to collect points. Avoid the snowballs!</p>
+        <p class="score">Score: <span id="fishScore">0</span> | Time: <span id="fishTime">20</span></p>
+        <div id="catchArea"></div>
+        <button class="game-button" onclick="startPenguin()">Start / Restart</button>
+    </div>
+
+    <!-- MAZE -->
+    <div class="game" id="maze">
+        <h2>🌀 Maze Escape</h2>
+        <p>Use the arrow buttons to reach the green exit!</p>
+        <p class="score" id="mazeMessage">Find the exit!</p>
+        <div id="mazeBoard"></div>
+        <div>
+            <button class="game-button" onclick="moveMaze(0,-1)">↑</button>
+            <br>
+            <button class="game-button" onclick="moveMaze(-1,0)">←</button>
+            <button class="game-button" onclick="moveMaze(1,0)">→</button>
+            <br>
+            <button class="game-button" onclick="moveMaze(0,1)">↓</button>
+        </div>
+        <button class="game-button" onclick="resetMaze()">Restart maze</button>
+    </div>
+
+    <!-- POP FRENZY -->
+    <div class="game" id="pop">
+        <h2>🎯 Pop Frenzy</h2>
+        <p>Click the target as many times as possible in 15 seconds!</p>
+        <p class="score">Score: <span id="popScore">0</span> | Time: <span id="popTime">15</span></p>
+        <div style="padding:25px;background:#e1effb;border-radius:12px;">
+            <button id="popTarget" onclick="hitTarget()">🎯</button>
+        </div>
+        <button class="game-button" onclick="startPop()">Start / Restart</button>
+    </div>
+
+    <!-- MEMORY MATCH -->
+    <div class="game" id="memory">
+        <h2>🃏 Memory Match</h2>
+        <p>Find all eight matching pairs!</p>
+        <p class="score">Moves: <span id="moves">0</span></p>
+        <div id="cards"></div>
+        <button class="game-button" onclick="startMemory()">New game</button>
+    </div>
+
+    <button class="back" onclick="window.location.href='index.html'">← Back to website</button>
+</div>
+
+<script>
+let timers = [];
+
+function clearTimers() {
+    timers.forEach(clearInterval);
+    timers = [];
+}
+
+function openGame(id) {
+    clearTimers();
+    document.querySelectorAll('.game').forEach(g => g.classList.remove('active'));
+    document.getElementById('gameMenu').style.display = 'none';
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+
+    if (id === 'maze') resetMaze();
+    if (id === 'memory') startMemory();
+}
+
+function backToMenu() {
+    clearTimers();
+    document.querySelectorAll('.game').forEach(g => g.classList.remove('active'));
+    document.getElementById('gameMenu').style.display = 'grid';
+}
+
+/* PENGUIN PANIC */
+let fishScore = 0;
+let fishTime = 20;
+let penguinRunning = false;
+
+function startPenguin() {
+    clearTimers();
+    fishScore = 0;
+    fishTime = 20;
+    penguinRunning = true;
+    document.getElementById('fishScore').textContent = 0;
+    document.getElementById('fishTime').textContent = 20;
+
+    const area = document.getElementById('catchArea');
+    area.innerHTML = '';
+
+    function spawn() {
+        if (!penguinRunning) return;
+        const item = document.createElement('button');
+        item.className = 'falling';
+        const danger = Math.random() < 0.35;
+        item.textContent = danger ? '❄️' : '🐟';
+        item.style.left = Math.random() * 85 + '%';
+        item.style.top = Math.random() * 75 + '%';
+        item.style.background = 'transparent';
+        item.style.border = 'none';
+        item.onclick = () => {
+            if (!penguinRunning) return;
+            if (danger) {
+                fishScore = Math.max(0, fishScore - 2);
+            } else {
+                fishScore++;
+            }
+            document.getElementById('fishScore').textContent = fishScore;
+            item.remove();
+        };
+        area.appendChild(item);
+        setTimeout(() => item.remove(), 1300);
+    }
+
+    const spawner = setInterval(spawn, 650);
+    timers.push(spawner);
+
+    const clock = setInterval(() => {
+        fishTime--;
+        document.getElementById('fishTime').textContent = fishTime;
+        if (fishTime <= 0) {
+            clearTimers();
+            penguinRunning = false;
+            area.innerHTML = '<h2>Time is up! 🐧</h2><p>You collected ' + fishScore + ' fish!</p>';
+        }
+    }, 1000);
+    timers.push(clock);
+}
+
+/* MAZE */
+const mazeMap = [
+    [0,1,0,0,0],
+    [0,1,0,1,0],
+    [0,0,0,1,0],
+    [1,1,0,0,0],
+    [0,0,0,1,2]
+];
+
+let mazeX = 0;
+let mazeY = 0;
+
+function drawMaze() {
+    const board = document.getElementById('mazeBoard');
+    board.innerHTML = '';
+    const grid = document.createElement('div');
+    grid.id = 'maze';
+    mazeMap.forEach((row,y) => row.forEach((cell,x) => {
+        const div = document.createElement('div');
+        div.className = 'cell';
+        if (cell === 1) div.classList.add('wall');
+        if (cell === 2) div.classList.add('exit');
+        if (x === mazeX && y === mazeY) {
+            div.classList.add('player');
+            div.textContent = '🐧';
+        } else if (cell === 2) {
+            div.textContent = '🚪';
+        }
+        grid.appendChild(div);
+    }));
+    board.appendChild(grid);
+}
+
+function resetMaze() {
+    mazeX = 0;
+    mazeY = 0;
+    document.getElementById('mazeMessage').textContent = 'Find the exit!';
+    drawMaze();
+}
+
+function moveMaze(dx,dy) {
+    const nx = mazeX + dx;
+    const ny = mazeY + dy;
+    if (nx < 0 || nx > 4 || ny < 0 || ny > 4) return;
+    if (mazeMap[ny][nx] === 1) return;
+    mazeX = nx;
+    mazeY = ny;
+    drawMaze();
+    if (mazeMap[ny][nx] === 2) {
+        document.getElementById('mazeMessage').textContent = 'You escaped! 🎉';
+    }
+}
+
+/* POP FRENZY */
+let popScore = 0;
+let popTime = 15;
+let popRunning = false;
+
+function startPop() {
+    clearTimers();
+    popScore = 0;
+    popTime = 15;
+    popRunning = true;
+    document.getElementById('popScore').textContent = 0;
+    document.getElementById('popTime').textContent = 15;
+    document.getElementById('popTarget').textContent = '🎯';
+
+    const clock = setInterval(() => {
+        popTime--;
+        document.getElementById('popTime').textContent = popTime;
+        if (popTime <= 0) {
+            clearTimers();
+            popRunning = false;
+            document.getElementById('popTarget').textContent = '🏁';
+        }
+    }, 1000);
+    timers.push(clock);
+}
+
+function hitTarget() {
+    if (!popRunning) return;
+    popScore++;
+    document.getElementById('popScore').textContent = popScore;
+    const targets = ['🎯','⭐','🐟','💜','❄️'];
+    document.getElementById('popTarget').textContent = targets[Math.floor(Math.random()*targets.length)];
+}
+
+/* MEMORY MATCH */
+const symbols = ['🐧','💜','⭐','🐟','🌷','🍓','☁️','🎀'];
+let firstCard = null;
+let locked = false;
+let matched = 0;
+let moves = 0;
+
+function startMemory() {
+    firstCard = null;
+    locked = false;
+    matched = 0;
+    moves = 0;
+    document.getElementById('moves').textContent = 0;
+
+    const deck = [...symbols,...symbols].sort(() => Math.random() - 0.5);
+    const board = document.getElementById('cards');
+    board.innerHTML = '';
+
+    deck.forEach(symbol => {
+        const card = document.createElement('button');
+        card.className = 'memory-card';
+        card.textContent = '♡';
+        card.dataset.symbol = symbol;
+        card.onclick = () => flipCard(card);
+        board.appendChild(card);
+    });
+}
+
+function flipCard(card) {
+    if (locked || card.textContent !== '♡') return;
+    card.textContent = card.dataset.symbol;
+
+    if (!firstCard) {
+        firstCard = card;
+        return;
+    }
+
+    moves++;
+    document.getElementById('moves').textContent = moves;
+
+    if (firstCard.dataset.symbol === card.dataset.symbol) {
+        matched += 2;
+        firstCard = null;
+        if (matched === 16) {
+            document.querySelector('#memory h2').textContent = 'You matched them all! 🎉';
+        }
+    } else {
+        locked = true;
+        const previous = firstCard;
+        firstCard = null;
+        const timeout = setTimeout(() => {
+            previous.textContent = '♡';
+            card.textContent = '♡';
+            locked = false;
+        }, 800);
+    }
+}
+</script>
+</body>
+</html>
