@@ -21,8 +21,7 @@ body {
     justify-content: center;
     align-items: center;
     background-color: #dce9f7;
-    background-image:
-        radial-gradient(#b7c9e2 1px, transparent 1px);
+    background-image: radial-gradient(#b7c9e2 1px, transparent 1px);
     background-size: 20px 20px;
     font-family: 'Quicksand', sans-serif;
     color: #666080;
@@ -145,25 +144,21 @@ h1 {
 .heart-left {
     top: 105px;
     left: 24px;
-    transform: rotate(-15deg);
 }
 
 .heart-right {
     top: 105px;
     right: 24px;
-    transform: rotate(15deg);
 }
 
 .heart-bottom-left {
     bottom: 28px;
     left: 28px;
-    transform: rotate(-12deg);
 }
 
 .heart-bottom-right {
     bottom: 28px;
     right: 28px;
-    transform: rotate(12deg);
 }
 
 .footer {
@@ -179,12 +174,203 @@ h1 {
     color: #a99bc7;
     margin-top: 12px;
 }
+
+/* FOUR SCRAPBOOK BOXES */
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 28px auto;
+    max-width: 500px;
+}
+
+.menu-box {
+    min-height: 145px;
+    padding: 20px 10px;
+    border: 2px dashed #c9bfdc;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: 'Quicksand', sans-serif;
+    color: #625b7e;
+    transition: .2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.menu-box:hover {
+    transform: rotate(-2deg) translateY(-4px);
+    filter: brightness(1.04);
+}
+
+.menu-box .emoji {
+    font-size: 38px;
+}
+
+.menu-box strong {
+    font-size: 15px;
+}
+
+.menu-box small {
+    font-size: 11px;
+    color: #89819e;
+}
+
+.games { background: #e8e1fa; }
+.art { background: #dceafa; }
+.memories { background: #f8e5ef; }
+.surprises { background: #e5f0e6; }
+
+/* SECTION CONTENT */
+
+.back {
+    margin-top: 15px;
+    background: transparent;
+    border: 1px dashed #b6a9d8;
+    color: #80769e;
+    padding: 9px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 18px;
+}
+
+.section-content {
+    margin: 25px auto;
+    padding: 25px;
+    max-width: 450px;
+    background: #edf1ff;
+    border: 1px dashed #b9b8dd;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* OPEN WHEN LETTERS */
+
+.letter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 25px auto;
+    max-width: 500px;
+}
+
+.letter {
+    background: #f0eafa;
+    border: 1px dashed #c4b5dc;
+    border-radius: 8px;
+    padding: 17px 8px;
+    min-height: 125px;
+    cursor: pointer;
+    color: #71658e;
+    font-family: 'Quicksand', sans-serif;
+    transition: .2s;
+}
+
+.letter:nth-child(2),
+.letter:nth-child(5) {
+    background: #e5effb;
+    border-color: #b9cce5;
+}
+
+.letter:nth-child(3),
+.letter:nth-child(6) {
+    background: #faeaf1;
+    border-color: #e5bfd1;
+}
+
+.letter:hover {
+    transform: translateY(-4px) rotate(-2deg);
+}
+
+.letter span {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.letter strong,
+.letter small {
+    display: block;
+}
+
+.letter strong {
+    font-size: 12px;
+}
+
+.letter small {
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.letter-display {
+    background: #fff9ef;
+    border: 1px dashed #c8b9df;
+    padding: 25px;
+    margin: 25px auto;
+    max-width: 460px;
+    transform: rotate(-1deg);
+    line-height: 1.9;
+}
+
+.letter-top {
+    color: #a99bc7;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.letter-display h2 {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 29px;
+    color: #8c80b9;
+    font-weight: normal;
+}
+
+.letter-display p {
+    white-space: pre-line;
+    font-size: 14px;
+    color: #716c91;
+}
+
+.letter-signoff {
+    font-family: 'Patrick Hand', cursive;
+    color: #a99bc7;
+    margin-top: 20px;
+}
+
+/* SMALL SCREENS */
+
+@media (max-width: 420px) {
+    .paper {
+        padding: 50px 23px 30px;
+    }
+
+    .menu-grid {
+        gap: 10px;
+    }
+
+    .menu-box {
+        min-height: 125px;
+        padding: 12px 5px;
+    }
+}
+
+@media (max-width: 380px) {
+    .letter-grid {
+        gap: 8px;
+    }
+}
 </style>
 </head>
 
 <body>
 
-<div class="page">
+<!-- HOMEPAGE -->
+
+<div class="page" id="homePage">
     <div class="paper">
         <div class="tape"></div>
 
@@ -195,7 +381,7 @@ h1 {
 
         <div class="top-label">✧ a little gift for you ✧</div>
 
-        <h1>Welcome to your<br>little world!</h1>
+        <h1>Welcome to my<br>little world!</h1>
 
         <p class="subtitle">
             A tiny corner of the internet,<br>
@@ -205,29 +391,300 @@ h1 {
         <div class="divider">♡ · ✧ · ♡</div>
 
         <div class="note">
-            Haiii, Jeannie! <br>
+            Hello, you! <br>
             I've made this little place just for you.
-            It's filled with drawings, silly things
-            and a few surprises.
+            It's filled with drawings, silly things,
+            memories and a few surprises.
             <br>
             I hope it makes you smile. ♡
         </div>
 
         <div class="mascot">🐧</div>
-        <div class="tiny-caption">your gift awaits...</div>
+        <div class="tiny-caption">your little visitor awaits...</div>
 
         <br><br>
 
-        <button class="enter"
-        onclick="alert('You found a little surprise! ♡')">
-            Enter your world ♡
+        <button class="enter" onclick="showPage('menuPage')">
+            Enter my world ♡
         </button>
 
-        <div class="footer">
-            MADE WITH LOVE · STARTED ON 04/12/26 - FINISHED N/A
-        </div>
+        <div class="footer">MADE WITH LOVE · EST. 2026</div>
     </div>
 </div>
+
+<!-- MENU PAGE -->
+
+<div class="page" id="menuPage" style="display:none;">
+    <div class="paper">
+        <div class="tape"></div>
+
+        <span class="sticker heart-left">♡</span>
+        <span class="sticker heart-right">♥</span>
+
+        <div class="top-label">✧ scrapbook directory ✧</div>
+
+        <h1>Where to next?</h1>
+
+        <p class="subtitle">Pick a little corner to explore! ♡</p>
+
+        <div class="menu-grid">
+
+            <button class="menu-box games" onclick="showPage('gamesPage')">
+                <span class="emoji">🎮</span>
+                <strong>Games</strong>
+                <small>Little things to play</small>
+            </button>
+
+            <button class="menu-box art" onclick="showPage('artPage')">
+                <span class="emoji">🎨</span>
+                <strong>Art + animations</strong>
+                <small>Things I've created</small>
+            </button>
+
+            <button class="menu-box memories" onclick="showPage('memoriesPage')">
+                <span class="emoji">💌</span>
+                <strong>Little memories</strong>
+                <small>Our friendship</small>
+            </button>
+
+            <button class="menu-box surprises" onclick="showPage('surprisesPage')">
+                <span class="emoji">🎁</span>
+                <strong>Surprises</strong>
+                <small>Something special</small>
+            </button>
+
+        </div>
+
+        <button class="back" onclick="showPage('homePage')">
+            ← Back to welcome page
+        </button>
+
+        <div class="footer">PICK YOUR DESTINATION ♡</div>
+    </div>
+</div>
+
+<!-- GAMES PAGE -->
+
+<div class="page" id="gamesPage" style="display:none;">
+    <div class="paper">
+        <div class="tape"></div>
+
+        <div class="top-label">✧ little corner no. 01 ✧</div>
+
+        <h1>Games!</h1>
+
+        <div class="section-content">
+            This is where the games will go!
+            <br>
+            Maybe a quiz, a tiny collection game,
+            or a silly personality test. ♡
+        </div>
+
+        <button class="back" onclick="showPage('menuPage')">
+            ← Back to menu
+        </button>
+    </div>
+</div>
+
+<!-- ART PAGE -->
+
+<div class="page" id="artPage" style="display:none;">
+    <div class="paper">
+        <div class="tape"></div>
+
+        <div class="top-label">✧ little corner no. 02 ✧</div>
+
+        <h1>Art + animations</h1>
+
+        <div class="section-content">
+            A gallery of my drawings, digital art
+            and little animations.
+            <br>
+            More artwork coming soon! ♡
+        </div>
+
+        <button class="back" onclick="showPage('menuPage')">
+            ← Back to menu
+        </button>
+    </div>
+</div>
+
+<!-- MEMORIES PAGE -->
+
+<div class="page" id="memoriesPage" style="display:none;">
+    <div class="paper">
+        <div class="tape"></div>
+
+        <span class="sticker heart-left">♡</span>
+        <span class="sticker heart-right">♥</span>
+
+        <div class="top-label">✧ a little something for you ✧</div>
+
+        <h1>Open when...</h1>
+
+        <p class="subtitle">
+            Little letters for different moments.<br>
+            Pick one whenever you need it. ♡
+        </p>
+
+        <div class="divider">♡ · ✧ · ♡</div>
+
+        <div class="letter-grid">
+
+            <button class="letter" onclick="openLetter('cheer')">
+                <span>💌</span>
+                <strong>Open when...</strong>
+                <small>you need cheering up</small>
+            </button>
+
+            <button class="letter" onclick="openLetter('badday')">
+                <span>🌷</span>
+                <strong>Open when...</strong>
+                <small>you're having a bad day</small>
+            </button>
+
+            <button class="letter" onclick="openLetter('miss')">
+                <span>🐧</span>
+                <strong>Open when...</strong>
+                <small>you miss me</small>
+            </button>
+
+            <button class="letter" onclick="openLetter('awesome')">
+                <span>⭐</span>
+                <strong>Open when...</strong>
+                <small>you need a reminder</small>
+            </button>
+
+            <button class="letter" onclick="openLetter('birthday')">
+                <span>🎀</span>
+                <strong>Open when...</strong>
+                <small>it's your birthday</small>
+            </button>
+
+            <button class="letter" onclick="openLetter('anytime')">
+                <span>💗</span>
+                <strong>Open when...</strong>
+                <small>you feel like it</small>
+            </button>
+
+        </div>
+
+        <div id="letterDisplay" class="letter-display" style="display:none;">
+            <div class="letter-top">♡ A LITTLE LETTER FOR YOU ♡</div>
+
+            <h2 id="letterTitle"></h2>
+
+            <p id="letterText"></p>
+
+            <div class="letter-signoff">lots of love, ♡</div>
+
+            <button class="back" onclick="closeLetter()">
+                ← Back to letters
+            </button>
+        </div>
+
+        <div class="divider">♡ · ✧ · ♡</div>
+
+        <button class="back" onclick="showPage('menuPage')">
+            ← Back to menu
+        </button>
+
+        <div class="footer">SEALED WITH LOVE · OPEN WHENEVER ♡</div>
+    </div>
+</div>
+
+<!-- SURPRISES PAGE -->
+
+<div class="page" id="surprisesPage" style="display:none;">
+    <div class="paper">
+        <div class="tape"></div>
+
+        <div class="top-label">✧ little corner no. 04 ✧</div>
+
+        <h1>Surprises!</h1>
+
+        <div class="section-content">
+            Shhh... this page is full of secrets.
+            <br>
+            Birthday messages, hidden notes
+            and other little surprises await! ♡
+        </div>
+
+        <button class="back" onclick="showPage('menuPage')">
+            ← Back to menu
+        </button>
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function showPage(pageId) {
+    const pages = document.querySelectorAll('.page');
+
+    pages.forEach(function(page) {
+        page.style.display = 'none';
+    });
+
+    document.getElementById(pageId).style.display = 'block';
+
+    window.scrollTo(0, 0);
+}
+
+// OPEN WHEN LETTER CONTENTS
+
+const letters = {
+
+    cheer: {
+        title: "A little pick-me-up ♡",
+        text: "Hey you!\n\nIf you're reading this, you probably need a little cheering up. So here's your reminder that you're an amazing person and I'm really glad you're my friend.\n\nI hope something makes you smile today. You deserve it! ♡"
+    },
+
+    badday: {
+        title: "For a bad day 🌷",
+        text: "Hello!\n\nWhatever happened today, I hope you remember that one bad day doesn't define everything. You don't have to be cheerful all the time.\n\nTake things at your own pace. Tomorrow is another day. ♡"
+    },
+
+    miss: {
+        title: "Missing me? 🐧",
+        text: "HAHA, you miss me already?\n\nWell, here's a little reminder that even when we're not together, I'm still your friend.\n\nConsider this a tiny virtual penguin delivery. 🐧"
+    },
+
+    awesome: {
+        title: "A reminder ⭐",
+        text: "Just in case nobody has told you lately:\n\nYou're funny, interesting, kind and genuinely wonderful to have around.\n\nNever forget how much you matter to the people around you. ♡"
+    },
+
+    birthday: {
+        title: "HAPPY BIRTHDAY!! 🎀",
+        text: "HAPPY BIRTHDAY!!\n\nI hope your day is full of lovely things, presents, cake and everything you enjoy.\n\nI'm so lucky to have had you as my friend for all these years. Here's to many more! ♡"
+    },
+
+    anytime: {
+        title: "Just because 💗",
+        text: "There's no special reason for this letter.\n\nI just wanted to remind you that I'm glad we're friends. Thank you for being part of my life.\n\nThat's it. That's the letter. Love you lots! ♡"
+    }
+
+};
+
+function openLetter(id) {
+    document.querySelector('.letter-grid').style.display = 'none';
+
+    document.getElementById('letterDisplay').style.display = 'block';
+
+    document.getElementById('letterTitle').textContent = letters[id].title;
+
+    document.getElementById('letterText').textContent = letters[id].text;
+}
+
+function closeLetter() {
+    document.getElementById('letterDisplay').style.display = 'none';
+
+    document.querySelector('.letter-grid').style.display = 'grid';
+}
+
+</script>
 
 </body>
 </html>
